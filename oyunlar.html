@@ -23,8 +23,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
       padding: 12px 18px;
       border-radius: 24px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.06);
@@ -70,28 +69,36 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s;
     }
-    .game-card:active { transform: scale(0.97); }
     .game-banner {
-      height: 105px;
+      height: 96px;
       border-radius: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 54px;
+      font-size: 48px;
       margin-bottom: 10px;
     }
-    .game-title { font-size: 17px; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
+    .game-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .game-title { font-size: 16px; font-weight: 900; color: #0f172a; margin-bottom: 4px; }
     .game-desc { font-size: 12px; color: #64748b; font-weight: 700; margin-bottom: 12px; }
     .play-btn {
       width: 100%;
-      padding: 11px;
+      padding: 10px;
       border-radius: 16px;
       border: none;
       color: #fff;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       font-family: inherit;
     }
@@ -113,7 +120,7 @@
     }
 
     /* ==========================================
-       GERÇEK WOW (WORDS OF WONDERS) TASARIMI
+       1. WOW (WORDS OF WONDERS) TASARIMI
        ========================================== */
     .wow-arena {
       background: linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
@@ -123,8 +130,6 @@
       text-align: center;
       box-shadow: 0 14px 32px rgba(49, 46, 129, 0.35);
       border: 4px solid #818cf8;
-      position: relative;
-      overflow: hidden;
     }
     .wow-top-bar {
       display: flex;
@@ -152,8 +157,6 @@
       cursor: pointer;
       box-shadow: 0 3px 0 #047857;
     }
-
-    /* Çapraz Bulmaca Izgarası */
     .crossword-board {
       display: inline-grid;
       gap: 5px;
@@ -171,16 +174,13 @@
       justify-content: center;
       font-size: 20px;
       font-weight: 900;
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.3s;
     }
-    .cw-cell.empty {
-      background: transparent;
-    }
+    .cw-cell.empty { background: transparent; }
     .cw-cell.slot {
       background: rgba(255, 255, 255, 0.9);
       border: 2px solid #cbd5e1;
       color: transparent;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.2);
     }
     .cw-cell.slot.revealed {
       background: #fef08a;
@@ -188,10 +188,8 @@
       color: #713f12;
       transform: scale(1.06);
     }
-
-    /* Anlık Seçilen Kelime Balonu */
     .wow-preview-pill {
-      min-height: 38px;
+      min-height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -204,12 +202,8 @@
       letter-spacing: 3px;
       margin-bottom: 12px;
       opacity: 0;
-      transition: opacity 0.15s;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
     }
     .wow-preview-pill.active { opacity: 1; }
-
-    /* Yuvarlak Çark ve Çizgi Alanı */
     .wheel-wrapper {
       position: relative;
       width: 230px;
@@ -218,24 +212,20 @@
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.14);
       border: 3px solid rgba(255, 255, 255, 0.28);
-      touch-action: none; /* Kaydırmayı engelle, parmak çizimini yakala */
+      touch-action: none;
       user-select: none;
     }
     .wheel-svg-lines {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 230px;
-      height: 230px;
+      top: 0; left: 0;
+      width: 230px; height: 230px;
       pointer-events: none;
       z-index: 2;
     }
     .wheel-letter-node {
       position: absolute;
-      width: 54px;
-      height: 54px;
-      margin-left: -27px;
-      margin-top: -27px;
+      width: 54px; height: 54px;
+      margin-left: -27px; margin-top: -27px;
       border-radius: 50%;
       background: #ffffff;
       color: #312e81;
@@ -246,7 +236,6 @@
       justify-content: center;
       box-shadow: 0 5px 0 #94a3b8;
       z-index: 3;
-      transition: transform 0.15s, background 0.15s;
       cursor: pointer;
     }
     .wheel-letter-node.selected {
@@ -257,11 +246,9 @@
     }
     .wheel-shuffle-btn {
       position: absolute;
-      top: 50%;
-      left: 50%;
+      top: 50%; left: 50%;
       transform: translate(-50%, -50%);
-      width: 44px;
-      height: 44px;
+      width: 44px; height: 44px;
       border-radius: 50%;
       border: none;
       background: rgba(255,255,255,0.2);
@@ -271,14 +258,96 @@
       z-index: 4;
     }
 
-    /* Diğer Oyun Kutusu */
+    /* GENEL OYUN KUTUSU */
     .classic-game-box {
       background: #ffffff;
       border-radius: 28px;
       padding: 20px 16px;
       text-align: center;
       box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+      border: 3px solid #f1f5f9;
     }
+    .stage-box {
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 18px 10px;
+      margin: 14px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+      font-size: 36px;
+    }
+    .options-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .choice-btn {
+      min-width: 72px;
+      height: 72px;
+      padding: 0 14px;
+      border-radius: 20px;
+      border: none;
+      background: #8b5cf6;
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #6d28d9;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #6d28d9; }
+
+    /* FARKLI OLANI BUL IZGARASI */
+    .odd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 260px;
+      margin: 16px auto;
+    }
+    .odd-card {
+      aspect-ratio: 1;
+      background: #fffbeb;
+      border: 3px solid #fde68a;
+      border-radius: 22px;
+      font-size: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #f59e0b;
+    }
+    .odd-card:active { transform: scale(0.95); }
+
+    /* SIMON SAYS (HAFIZA MELODİSİ) */
+    .simon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 260px;
+      margin: 16px auto;
+    }
+    .simon-pad {
+      aspect-ratio: 1;
+      border-radius: 24px;
+      border: none;
+      font-size: 36px;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+    }
+    .simon-pad.lit {
+      opacity: 1;
+      transform: scale(1.08);
+      box-shadow: 0 0 24px rgba(0,0,0,0.35);
+    }
+
+    /* HAFIZA KARTLARI */
     .memory-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -303,38 +372,11 @@
       border: 3px solid #818cf8;
     }
 
-    .math-stage {
-      font-size: 40px;
-      background: #f8fafc;
-      border: 3px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 20px;
-      margin: 14px 0;
-      min-height: 85px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-    .math-options { display: flex; gap: 12px; justify-content: center; }
-    .math-btn {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      border: none;
-      background: #8b5cf6;
-      color: #fff;
-      font-size: 28px;
-      font-weight: 900;
-      box-shadow: 0 5px 0 #6d28d9;
-      cursor: pointer;
-    }
-
     /* Alt Menü */
     .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       backdrop-filter: blur(10px);
       display: flex;
       justify-content: space-around;
@@ -373,72 +415,87 @@
 
     <!-- ANA OYUN SEÇİM EKRANI -->
     <div id="oyunlar-ana-ekran">
-      <h3 style="margin: 0 0 14px 4px; font-weight: 900; color: #1e1b4b; font-size: 19px;">Oyun Seç ve Yıldız Topla! 🌟</h3>
+      <h3 style="margin: 0 0 14px 4px; font-weight: 900; color: #1e1b4b; font-size: 19px;">Her Seferinde Yeni Bir Macera! 🚀</h3>
       
       <div class="game-grid">
-        <!-- 1. Gerçek WOW Oyunu -->
+        <!-- 1. WOW Kelime Gezgini -->
         <div class="game-card">
           <div>
             <div class="game-banner" style="background: linear-gradient(135deg, #312e81, #6d28d9); color:#fff;">🎡</div>
-            <div class="game-title">Kelime Gezgini (WOW)</div>
-            <div class="game-desc">Parmağını harflerde kaydırarak çizgi çek ve çapraz bulmacayı çöz!</div>
+            <span class="game-tag">Dil &amp; Kelime</span>
+            <div class="game-title">Kelime Gezgini</div>
+            <div class="game-desc">Her açılışta farklı çapraz bulmaca ve harf çarkı!</div>
           </div>
           <button class="play-btn" style="background:linear-gradient(90deg,#f97316,#ea580c);box-shadow:0 4px 0 #9a3412;" onclick="oyunAc('wow')">OYNA 🎮</button>
         </div>
 
-        <!-- 2. Gölge / Eşini Bul Hafıza -->
+        <!-- 2. YENİ: Örüntü Ustası -->
         <div class="game-card">
           <div>
-            <div class="game-banner" style="background: linear-gradient(135deg, #dbeafe, #93c5fd);">🃏</div>
-            <div class="game-title">Sevimli Hafıza</div>
-            <div class="game-desc">Kartları çevir, Jojupof'un orman dostlarını eşleştir!</div>
+            <div class="game-banner" style="background: linear-gradient(135deg, #fef08a, #fb923c);">🧩</div>
+            <span class="game-tag">Mantık &amp; Zeka</span>
+            <div class="game-title">Örüntü Ustası</div>
+            <div class="game-desc">Sıradaki şekli tahmin et! Sonsuz farklı dizilim.</div>
           </div>
-          <button class="play-btn" style="background:#4f46e5;box-shadow:0 4px 0 #3730a3;" onclick="oyunAc('hafiza')">OYNA 🎮</button>
+          <button class="play-btn" style="background:#f59e0b;box-shadow:0 4px 0 #b45309;" onclick="oyunAc('oruntu')">OYNA 🎮</button>
         </div>
 
-        <!-- 3. Sayı Treni -->
+        <!-- 3. YENİ: Farklı Olanı Bul -->
         <div class="game-card">
           <div>
-            <div class="game-banner" style="background: linear-gradient(135deg, #f3e8ff, #d8b4fe);">🚂</div>
-            <div class="game-title">Neşeli Sayı Treni</div>
-            <div class="game-desc">Meyveleri say, doğru rakama bas ve yıldızları kap!</div>
+            <div class="game-banner" style="background: linear-gradient(135deg, #bbf7d0, #34d399);">🔎</div>
+            <span class="game-tag">Sınıflandırma</span>
+            <div class="game-title">Farklı Olanı Bul</div>
+            <div class="game-desc">Gruba uymayan gizli nesneyi yakala!</div>
+          </div>
+          <button class="play-btn" style="background:#10b981;box-shadow:0 4px 0 #047857;" onclick="oyunAc('farkli')">OYNA 🎮</button>
+        </div>
+
+        <!-- 4. YENİ: Hafıza Melodisi (Simon Says) -->
+        <div class="game-card">
+          <div>
+            <div class="game-banner" style="background: linear-gradient(135deg, #fbcfe8, #ec4899);">🎵</div>
+            <span class="game-tag">Dikkat &amp; Bellek</span>
+            <div class="game-title">Hafıza Melodisi</div>
+            <div class="game-desc">Yanan renklerin ve notaların sırasını takip et!</div>
+          </div>
+          <button class="play-btn" style="background:#ec4899;box-shadow:0 4px 0 #be185d;" onclick="oyunAc('simon')">OYNA 🎮</button>
+        </div>
+
+        <!-- 5. Zeka Treni (Sayma + Toplama + Karşılaştırma) -->
+        <div class="game-card">
+          <div>
+            <div class="game-banner" style="background: linear-gradient(135deg, #f3e8ff, #c084fc);">🚂</div>
+            <span class="game-tag">Matematik</span>
+            <div class="game-title">Zeka Treni</div>
+            <div class="game-desc">Rastgele sayma, toplama ve karşılaştırma soruları!</div>
           </div>
           <button class="play-btn" style="background:#8b5cf6;box-shadow:0 4px 0 #6d28d9;" onclick="oyunAc('matematik')">OYNA 🎮</button>
         </div>
 
-        <!-- 4. Hızlı Balon Patlatma / Harf Avı -->
+        <!-- 6. Temalı Hafıza Kartları -->
         <div class="game-card">
           <div>
-            <div class="game-banner" style="background: linear-gradient(135deg, #dcfce7, #86efac);">🎈</div>
-            <div class="game-title">Sihirli Gölge Bul</div>
-            <div class="game-desc">Yukarıdaki hayvanın doğru eşini seçeneklerden yakala!</div>
+            <div class="game-banner" style="background: linear-gradient(135deg, #dbeafe, #60a5fa);">🃏</div>
+            <span class="game-tag">Görsel Hafıza</span>
+            <div class="game-title">Temalı Hafıza</div>
+            <div class="game-desc">Her oyunda farklı tema (Uzay, Hayvan, Taşıt)!</div>
           </div>
-          <button class="play-btn" style="background:#10b981;box-shadow:0 4px 0 #047857;" onclick="oyunAc('golge')">OYNA 🎮</button>
+          <button class="play-btn" style="background:#3b82f6;box-shadow:0 4px 0 #1d4ed8;" onclick="oyunAc('hafiza')">OYNA 🎮</button>
         </div>
       </div>
     </div>
 
-    <!-- ==========================================
-         OYUN 1: GERÇEK WOW (ÇARK + ÇİZGİ + ÇAPRAZ BULMACA)
-         ========================================== -->
+    <!-- 1. WOW ODASI -->
     <section id="room-wow" style="display:none;">
       <button class="back-btn" onclick="oyunaDon()">⬅️ Oyunlara Dön</button>
-      
       <div class="wow-arena">
         <div class="wow-top-bar">
-          <div class="wow-level-badge" id="wow-level-title">Seviye 1</div>
+          <div class="wow-level-badge" id="wow-level-title">Bölüm</div>
           <button class="wow-hint-btn" onclick="wowIpucuVer()">💡 İpucu (1 ⭐)</button>
         </div>
-
-        <!-- Çapraz Bulmaca Tablosu -->
         <div class="crossword-board" id="cw-board"></div>
-
-        <!-- Parmağı Sürüklerken Yazılan Kelime -->
-        <div>
-          <div class="wow-preview-pill" id="wow-preview">...</div>
-        </div>
-
-        <!-- Yuvarlak Harf Çarkı (Parmağını Sürükle) -->
+        <div><div class="wow-preview-pill" id="wow-preview">...</div></div>
         <div class="wheel-wrapper" id="wheel-area">
           <svg class="wheel-svg-lines" id="wheel-svg">
             <polyline id="drag-line" points="" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
@@ -447,41 +504,69 @@
           <div id="wheel-nodes-container"></div>
         </div>
         <div style="font-size:12px; color:#cbd5e1; margin-top:10px; font-weight:700;">
-          Parmağını harflerin üzerinde basılı tutup kaydırarak kelimeyi çiz! ✨
+          Parmağını harflerde kaydırarak kelimeyi çiz! ✨
         </div>
       </div>
     </section>
 
-    <!-- OYUN 2: HAFIZA KARTLARI -->
-    <section id="room-hafiza" style="display:none;">
+    <!-- 2. ÖRÜNTÜ USTASI ODASI -->
+    <section id="room-oruntu" style="display:none;">
       <button class="back-btn" onclick="oyunaDon()">⬅️ Oyunlara Dön</button>
       <div class="classic-game-box">
-        <h3 style="margin:0 0 6px 0;">Sevimli Hafıza 🃏</h3>
-        <p style="margin:0; font-size:13px; color:#64748b; font-weight:700;">Aynı olan iki hayvanı bul ve +3 ⭐ kazan!</p>
-        <div class="memory-grid" id="memory-grid"></div>
-        <button class="back-btn" onclick="hafizaBaslat()">🔄 Yeniden Dağıt</button>
+        <div class="wow-level-badge" style="display:inline-block; color:#fff; margin-bottom:8px;" id="oruntu-skor">Soru 1 / 5</div>
+        <h3 style="margin:4px 0;">Soru İşareti Yerine Ne Gelmeli? 🧩</h3>
+        <div class="stage-box" id="oruntu-stage"></div>
+        <div class="options-row" id="oruntu-options"></div>
       </div>
     </section>
 
-    <!-- OYUN 3: SAYI TRENİ -->
+    <!-- 3. FARKLI OLANI BUL ODASI -->
+    <section id="room-farkli" style="display:none;">
+      <button class="back-btn" onclick="oyunaDon()">⬅️ Oyunlara Dön</button>
+      <div class="classic-game-box">
+        <div class="wow-level-badge" style="display:inline-block; color:#fff; margin-bottom:8px;" id="farkli-skor">Soru 1 / 5</div>
+        <h3 style="margin:4px 0;">Bu Gruba Hangisi Uymuyor? 🔎</h3>
+        <p style="margin:0; font-size:13px; color:#64748b; font-weight:700;">Diğer 3 tanesi aynı gruptan, farklı olanı bul!</p>
+        <div class="odd-grid" id="farkli-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. HAFIZA MELODİSİ (SIMON SAYS) ODASI -->
+    <section id="room-simon" style="display:none;">
+      <button class="back-btn" onclick="oyunaDon()">⬅️ Oyunlara Dön</button>
+      <div class="classic-game-box">
+        <div class="wow-level-badge" style="display:inline-block; color:#fff; margin-bottom:8px;" id="simon-level">Tur: 1</div>
+        <h3 style="margin:4px 0;">Hafıza Melodisi 🎵</h3>
+        <p id="simon-status" style="margin:0; font-size:14px; color:#475569; font-weight:800;">Başla butonuna bas ve sırayı izle!</p>
+        <div class="simon-grid">
+          <button class="simon-pad" id="pad-0" style="background:#ef4444;" onclick="simonTikla(0)">🍎</button>
+          <button class="simon-pad" id="pad-1" style="background:#3b82f6;" onclick="simonTikla(1)">🐳</button>
+          <button class="simon-pad" id="pad-2" style="background:#22c55e;" onclick="simonTikla(2)">🐸</button>
+          <button class="simon-pad" id="pad-3" style="background:#eab308;" onclick="simonTikla(3)">⭐</button>
+        </div>
+        <button class="play-btn" style="background:#ec4899; max-width:200px; box-shadow:0 4px 0 #be185d;" onclick="simonBaslat()">▶️ Oyunu Başlat</button>
+      </div>
+    </section>
+
+    <!-- 5. ZEKA TRENİ (KARIŞIK MATEMATİK) ODASI -->
     <section id="room-matematik" style="display:none;">
       <button class="back-btn" onclick="oyunaDon()">⬅️ Oyunlara Dön</button>
       <div class="classic-game-box">
         <div class="wow-level-badge" style="display:inline-block; color:#fff; margin-bottom:8px;" id="math-score-pill">Soru 1 / 5</div>
-        <p style="margin:0; font-size:14px; font-weight:800; color:#475569;">Kutuda kaç tane meyve var? Say ve dokun!</p>
-        <div class="math-stage" id="math-stage"></div>
-        <div class="math-options" id="math-options"></div>
+        <h3 id="math-question-title" style="margin:4px 0;">Say ve Bul!</h3>
+        <div class="stage-box" id="math-stage"></div>
+        <div class="options-row" id="math-options"></div>
       </div>
     </section>
 
-    <!-- OYUN 4: SİHİRLİ EŞİNİ BUL -->
-    <section id="room-golge" style="display:none;">
+    <!-- 6. TEMALI HAFIZA ODASI -->
+    <section id="room-hafiza" style="display:none;">
       <button class="back-btn" onclick="oyunaDon()">⬅️ Oyunlara Dön</button>
       <div class="classic-game-box">
-        <h3 style="margin:0 0 8px 0;">Hızlı Dikkat Avcısı 🎈</h3>
-        <p style="margin:0 0 12px 0; font-size:14px; font-weight:700; color:#475569;">Yukarıdaki sevimli dostumuzun aynısını aşağıdan bul!</p>
-        <div id="golge-hedef" style="font-size:74px; margin:16px 0; filter: brightness(0.15) contrast(200%);">🐼</div>
-        <div class="math-options" id="golge-siklar"></div>
+        <div class="wow-level-badge" style="display:inline-block; color:#fff; margin-bottom:6px;" id="memory-theme-badge">Tema</div>
+        <p style="margin:0; font-size:13px; color:#64748b; font-weight:700;">Eşlerini bul ve +3 ⭐ kazan!</p>
+        <div class="memory-grid" id="memory-grid"></div>
+        <button class="back-btn" onclick="hafizaBaslat()">🔄 Yeni Tema ile Dağıt</button>
       </div>
     </section>
 
@@ -503,28 +588,35 @@
     </a>
     <a href="rozetler.html" class="nav-item">
       <span class="nav-icon">🏆</span>
-      <span>Jojupof</span>
+      <span>Başarılarım</span>
     </a>
   </nav>
 
   <script src="app.js"></script>
   <script>
-    /* EKRAN GEÇİŞLERİ */
+    /* ORTAK ÖDÜL VERME (HEM YILDIZ HEM JOJUPOF XP ARTAR) */
+    function odulVer(miktar) {
+      yildizEkle(miktar);
+      const xp = parseInt(localStorage.getItem('jojupof_toplam_xp') || '0', 10);
+      localStorage.setItem('jojupof_toplam_xp', xp + miktar);
+    }
+
     function oyunAc(tur) {
       document.getElementById('oyunlar-ana-ekran').style.display = 'none';
-      ['wow', 'hafiza', 'matematik', 'golge'].forEach(id => {
+      ['wow', 'oruntu', 'farkli', 'simon', 'matematik', 'hafiza'].forEach(id => {
         document.getElementById('room-' + id).style.display = (tur === id) ? 'block' : 'none';
       });
       window.scrollTo(0, 0);
 
-      if (tur === 'wow') wowSeviyeYukle(aktifWowIndex);
-      if (tur === 'hafiza') hafizaBaslat();
+      if (tur === 'wow') wowRastgeleSeviyeSec();
+      if (tur === 'oruntu') oruntuBaslat();
+      if (tur === 'farkli') farkliBaslat();
       if (tur === 'matematik') matematikBaslat();
-      if (tur === 'golge') golgeYeniSoru();
+      if (tur === 'hafiza') hafizaBaslat();
     }
 
     function oyunaDon() {
-      ['wow', 'hafiza', 'matematik', 'golge'].forEach(id => {
+      ['wow', 'oruntu', 'farkli', 'simon', 'matematik', 'hafiza'].forEach(id => {
         document.getElementById('room-' + id).style.display = 'none';
       });
       document.getElementById('oyunlar-ana-ekran').style.display = 'block';
@@ -532,110 +624,59 @@
     }
 
     /* =======================================================
-       GERÇEK WOW (WORDS OF WONDERS) ÇAPRAZ BULMACA VE ÇARK
+       1. WOW (10 FARKLI BÖLÜM + ÇÖZÜLMEMİŞ RASTGELE SEÇİM)
        ======================================================= */
     const wowBolumler = [
-      {
-        seviye: 1,
-        cols: 4, rows: 3,
-        harfler: ["K", "E", "D", "İ"],
-        // Kelimeler ve koordinatları (x: sütun, y: satır, dir: H=Yatay, V=Dikey)
-        kelimeler: [
-          { word: "KEDİ", x: 0, y: 0, dir: "H" },
-          { word: "DİK",  x: 2, y: 0, dir: "V" },
-          { word: "EKİ",  x: 1, y: 2, dir: "H" }
-        ]
-      },
-      {
-        seviye: 2,
-        cols: 5, rows: 4,
-        harfler: ["M", "A", "S", "A", "L"],
-        kelimeler: [
-          { word: "MASAL", x: 0, y: 0, dir: "H" },
-          { word: "MASA",  x: 0, y: 0, dir: "V" },
-          { word: "ASMA",  x: 1, y: 0, dir: "V" },
-          { word: "SALA",  x: 2, y: 0, dir: "V" }
-        ]
-      },
-      {
-        seviye: 3,
-        cols: 5, rows: 4,
-        harfler: ["K", "İ", "T", "A", "P"],
-        kelimeler: [
-          { word: "KİTAP", x: 0, y: 1, dir: "H" },
-          { word: "PATİK", x: 4, y: 0, dir: "V" }, // 4 satır sığdırma: KİTAP + KİP + KAT
-          { word: "KAT",   x: 0, y: 1, dir: "V" },
-          { word: "TAKİ",  x: 0, y: 3, dir: "H" }
-        ]
-      },
-      {
-        seviye: 4,
-        cols: 5, rows: 4,
-        harfler: ["P", "A", "N", "D", "A"],
-        kelimeler: [
-          { word: "PANDA", x: 0, y: 0, dir: "H" },
-          { word: "DANA",  x: 3, y: 0, dir: "V" },
-          { word: "ADA",   x: 1, y: 0, dir: "V" },
-          { word: "ANA",   x: 1, y: 2, dir: "H" }
-        ]
-      },
-      {
-        seviye: 5,
-        cols: 5, rows: 4,
-        harfler: ["A", "S", "L", "A", "N"],
-        kelimeler: [
-          { word: "ASLAN", x: 0, y: 0, dir: "H" },
-          { word: "SANA",  x: 1, y: 0, dir: "V" },
-          { word: "ALAN",  x: 0, y: 3, dir: "H" },
-          { word: "SAL",   x: 1, y: 0, dir: "H" }
-        ]
-      }
+      { id: 1, cols: 4, rows: 3, harfler: ["K","E","D","İ"], kelimeler: [{word:"KEDİ",x:0,y:0,dir:"H"},{word:"DİK",x:2,y:0,dir:"V"},{word:"EKİ",x:1,y:2,dir:"H"}] },
+      { id: 2, cols: 5, rows: 4, harfler: ["M","A","S","A","L"], kelimeler: [{word:"MASAL",x:0,y:0,dir:"H"},{word:"MASA",x:0,y:0,dir:"V"},{word:"ASMA",x:1,y:0,dir:"V"},{word:"SALA",x:2,y:0,dir:"V"}] },
+      { id: 3, cols: 5, rows: 4, harfler: ["K","İ","T","A","P"], kelimeler: [{word:"KİTAP",x:0,y:0,dir:"H"},{word:"KATİ",x:0,y:0,dir:"V"},{word:"PATİ",x:4,y:0,dir:"V"},{word:"İKİ",x:0,y:3,dir:"H"}] },
+      { id: 4, cols: 5, rows: 4, harfler: ["P","A","N","D","A"], kelimeler: [{word:"PANDA",x:0,y:0,dir:"H"},{word:"ADA",x:1,y:0,dir:"V"},{word:"DANA",x:3,y:0,dir:"V"}] },
+      { id: 5, cols: 5, rows: 3, harfler: ["O","R","M","A","N"], kelimeler: [{word:"ORMAN",x:0,y:0,dir:"H"},{word:"ORA",x:0,y:0,dir:"V"},{word:"MOR",x:2,y:0,dir:"V"},{word:"NAR",x:4,y:0,dir:"V"}] },
+      { id: 6, cols: 5, rows: 3, harfler: ["G","Ü","N","E","Ş"], kelimeler: [{word:"GÜNEŞ",x:0,y:0,dir:"H"},{word:"GÜN",x:0,y:0,dir:"V"},{word:"ŞEN",x:4,y:0,dir:"V"}] },
+      { id: 7, cols: 5, rows: 4, harfler: ["Ç","İ","Ç","E","K"], kelimeler: [{word:"ÇİÇEK",x:0,y:0,dir:"H"},{word:"KEÇİ",x:4,y:0,dir:"V"},{word:"EKİ",x:3,y:0,dir:"V"}] },
+      { id: 8, cols: 5, rows: 3, harfler: ["B","A","L","I","K"], kelimeler: [{word:"BALIK",x:0,y:0,dir:"H"},{word:"BAL",x:0,y:0,dir:"V"},{word:"AKI",x:1,y:0,dir:"V"},{word:"KIL",x:4,y:0,dir:"V"}] },
+      { id: 9, cols: 5, rows: 3, harfler: ["B","U","L","U","T"], kelimeler: [{word:"BULUT",x:0,y:0,dir:"H"},{word:"BUL",x:0,y:0,dir:"V"},{word:"ULU",x:1,y:0,dir:"V"},{word:"TUT",x:4,y:0,dir:"V"}] },
+      { id: 10, cols: 5, rows: 3, harfler: ["D","E","N","İ","Z"], kelimeler: [{word:"DENİZ",x:0,y:0,dir:"H"},{word:"DİZ",x:0,y:0,dir:"V"},{word:"EZ",x:1,y:0,dir:"V"}] }
     ];
 
-    // 3. Seviye düzeltmesi (4 satıra tam oturan KİTAP bulmacası)
-    wowBolumler[2] = {
-      seviye: 3,
-      cols: 5, rows: 4,
-      harfler: ["K", "İ", "T", "A", "P"],
-      kelimeler: [
-        { word: "KİTAP", x: 0, y: 0, dir: "H" },
-        { word: "KATİ",  x: 0, y: 0, dir: "V" },
-        { word: "PATİ",  x: 4, y: 0, dir: "V" },
-        { word: "İKİ",   x: 0, y: 3, dir: "H" }
-      ]
-    };
-
-    let aktifWowIndex = 0;
+    let aktifWowBolum = null;
     let aktifHarfListesi = [];
     let cozulmusKelimeler = [];
-    let carkDugumleri = []; // { el, harf, x, y, index }
+    let carkDugumleri = [];
     let secilenDugumler = [];
     let cizimAktifMi = false;
     let parmakKonumu = { x: 0, y: 0 };
 
-    function wowSeviyeYukle(idx) {
-      aktifWowIndex = idx % wowBolumler.length;
-      const bolum = wowBolumler[aktifWowIndex];
-      aktifHarfListesi = [...bolum.harfler];
+    function wowRastgeleSeviyeSec() {
+      let cozulenler = JSON.parse(localStorage.getItem('wow_cozulen_bolumler') || '[]');
+      let kalanlar = wowBolumler.filter(b => !cozulenler.includes(b.id));
+      if (kalanlar.length === 0) {
+        cozulenler = [];
+        localStorage.setItem('wow_cozulen_bolumler', '[]');
+        kalanlar = wowBolumler;
+      }
+      const rastgele = kalanlar[Math.floor(Math.random() * kalanlar.length)];
+      wowSeviyeYukle(rastgele);
+    }
+
+    function wowSeviyeYukle(bolum) {
+      aktifWowBolum = bolum;
+      // Harfleri her açılışta otomatik karıştır
+      aktifHarfListesi = [...bolum.harfler].sort(() => Math.random() - 0.5);
       cozulmusKelimeler = [];
       secilenDugumler = [];
 
-      document.getElementById('wow-level-title').innerText = `Seviye ${bolum.seviye}`;
-      
-      // 1. Çapraz Bulmaca Tablosunu Çiz
+      document.getElementById('wow-level-title').innerText = `Bulmaca #${bolum.id}`;
       const board = document.getElementById('cw-board');
       board.style.gridTemplateColumns = `repeat(${bolum.cols}, 38px)`;
       board.innerHTML = '';
 
-      // Önce boş matris hazırla
       const matris = Array.from({ length: bolum.rows }, () => Array(bolum.cols).fill(null));
       bolum.kelimeler.forEach(k => {
         for (let i = 0; i < k.word.length; i++) {
           const r = k.dir === 'V' ? k.y + i : k.y;
           const c = k.dir === 'H' ? k.x + i : k.x;
-          if (r < bolum.rows && c < bolum.cols) {
-            matris[r][c] = k.word[i];
-          }
+          if (r < bolum.rows && c < bolum.cols) matris[r][c] = k.word[i];
         }
       });
 
@@ -645,7 +686,6 @@
           cell.id = `cw-${r}-${c}`;
           if (matris[r][c]) {
             cell.className = 'cw-cell slot';
-            cell.dataset.letter = matris[r][c];
             cell.innerText = matris[r][c];
           } else {
             cell.className = 'cw-cell empty';
@@ -653,8 +693,6 @@
           board.appendChild(cell);
         }
       }
-
-      // 2. Harf Çarkını Dairesel Çiz
       carkiCiz();
     }
 
@@ -662,26 +700,18 @@
       const container = document.getElementById('wheel-nodes-container');
       container.innerHTML = '';
       carkDugumleri = [];
-
       const adet = aktifHarfListesi.length;
-      const merkezX = 115;
-      const merkezY = 115;
-      const yaricap = 78;
-
       aktifHarfListesi.forEach((harf, i) => {
         const aci = (i * (2 * Math.PI / adet)) - (Math.PI / 2);
-        const x = merkezX + yaricap * Math.cos(aci);
-        const y = merkezY + yaricap * Math.sin(aci);
-
+        const x = 115 + 78 * Math.cos(aci);
+        const y = 115 + 78 * Math.sin(aci);
         const node = document.createElement('div');
         node.className = 'wheel-letter-node';
         node.style.left = x + 'px';
         node.style.top = y + 'px';
         node.innerText = harf;
-        node.dataset.index = i;
-
         container.appendChild(node);
-        carkDugumleri.push({ el: node, harf, x, y, index: i });
+        carkDugumleri.push({ el: node, harf, x, y });
       });
     }
 
@@ -690,42 +720,27 @@
       carkiCiz();
     }
 
-    /* PARMAK SÜRÜKLEME VE ÇİZGİ ÇİZME SİSTEMİ */
     const wheelArea = document.getElementById('wheel-area');
     const dragLine = document.getElementById('drag-line');
     const previewPill = document.getElementById('wow-preview');
 
     function koordinatAl(e) {
       const rect = wheelArea.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: clientX - rect.left, y: clientY - rect.top };
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - rect.left, y: cy - rect.top };
     }
-
     function yakinDugumBul(pos) {
-      for (const d of carkDugumleri) {
-        const mesafe = Math.hypot(pos.x - d.x, pos.y - d.y);
-        if (mesafe < 30) return d;
-      }
-      return null;
+      return carkDugumleri.find(d => Math.hypot(pos.x - d.x, pos.y - d.y) < 30) || null;
     }
-
     function cizgiyiGuncelle() {
-      const noktalar = secilenDugumler.map(d => `${d.x},${d.y}`);
-      if (cizimAktifMi && secilenDugumler.length > 0) {
-        noktalar.push(`${parmakKonumu.x},${parmakKonumu.y}`);
-      }
-      dragLine.setAttribute('points', noktalar.join(' '));
-
+      const pts = secilenDugumler.map(d => `${d.x},${d.y}`);
+      if (cizimAktifMi && secilenDugumler.length > 0) pts.push(`${parmakKonumu.x},${parmakKonumu.y}`);
+      dragLine.setAttribute('points', pts.join(' '));
       const kelime = secilenDugumler.map(d => d.harf).join('');
-      if (kelime.length > 0) {
-        previewPill.innerText = kelime;
-        previewPill.classList.add('active');
-      } else {
-        previewPill.classList.remove('active');
-      }
+      previewPill.innerText = kelime;
+      previewPill.classList.toggle('active', kelime.length > 0);
     }
-
     function baslatCizim(e) {
       const pos = koordinatAl(e);
       const dugum = yakinDugumBul(pos);
@@ -738,7 +753,6 @@
         cizgiyiGuncelle();
       }
     }
-
     function surukleCizim(e) {
       if (!cizimAktifMi) return;
       e.preventDefault();
@@ -750,132 +764,229 @@
       }
       cizgiyiGuncelle();
     }
-
     function bitirCizim() {
       if (!cizimAktifMi) return;
       cizimAktifMi = false;
-      const olusanKelime = secilenDugumler.map(d => d.harf).join('');
-      
-      // Seçimleri sıfırla
+      const kelime = secilenDugumler.map(d => d.harf).join('');
       secilenDugumler.forEach(d => d.el.classList.remove('selected'));
       secilenDugumler = [];
       dragLine.setAttribute('points', '');
       previewPill.classList.remove('active');
-
-      if (olusanKelime.length >= 2) {
-        wowKelimeKontrol(olusanKelime);
+      if (kelime.length >= 2) {
+        const hedef = aktifWowBolum.kelimeler.find(k => k.word === kelime);
+        if (hedef && !cozulmusKelimeler.includes(kelime)) {
+          cozulmusKelimeler.push(kelime);
+          for (let i = 0; i < hedef.word.length; i++) {
+            const r = hedef.dir === 'V' ? hedef.y + i : hedef.y;
+            const c = hedef.dir === 'H' ? hedef.x + i : hedef.x;
+            const cell = document.getElementById(`cw-${r}-${c}`);
+            if (cell) cell.classList.add('revealed');
+          }
+          wowBittiMi();
+        }
       }
     }
-
     wheelArea.addEventListener('mousedown', baslatCizim);
     window.addEventListener('mousemove', surukleCizim);
     window.addEventListener('mouseup', bitirCizim);
-
     wheelArea.addEventListener('touchstart', baslatCizim, { passive: false });
     window.addEventListener('touchmove', surukleCizim, { passive: false });
     window.addEventListener('touchend', bitirCizim);
 
-    function wowKelimeKontrol(kelime) {
-      const bolum = wowBolumler[aktifWowIndex];
-      const hedef = bolum.kelimeler.find(k => k.word === kelime);
-
-      if (hedef && !cozulmusKelimeler.includes(kelime)) {
-        cozulmusKelimeler.push(kelime);
-        kelimeyiTablodaAc(hedef);
-        seviyeBittiMiKontrol();
-      }
-    }
-
-    function kelimeyiTablodaAc(hedef) {
-      for (let i = 0; i < hedef.word.length; i++) {
-        const r = hedef.dir === 'V' ? hedef.y + i : hedef.y;
-        const c = hedef.dir === 'H' ? hedef.x + i : hedef.x;
-        const cell = document.getElementById(`cw-${r}-${c}`);
-        if (cell) cell.classList.add('revealed');
-      }
-    }
-
     function wowIpucuVer() {
-      const kapaliHucreler = [...document.querySelectorAll('.cw-cell.slot:not(.revealed)')];
-      if (kapaliHucreler.length === 0) return;
-
-      if (!yildizHarca(1)) {
-        alert('İpucu için 1 ⭐ gerekiyor!');
-        return;
-      }
-      const rastgele = kapaliHucreler[Math.floor(Math.random() * kapaliHucreler.length)];
-      rastgele.classList.add('revealed');
-      seviyeBittiMiKontrol();
+      const kapali = [...document.querySelectorAll('.cw-cell.slot:not(.revealed)')];
+      if (!kapali.length) return;
+      if (!yildizHarca(1)) { alert('İpucu için 1 ⭐ gerekiyor!'); return; }
+      kapali[Math.floor(Math.random() * kapali.length)].classList.add('revealed');
+      wowBittiMi();
     }
 
-    function seviyeBittiMiKontrol() {
-      const kalan = document.querySelectorAll('.cw-cell.slot:not(.revealed)').length;
-      if (kalan === 0) {
-        yildizEkle(4);
+    function wowBittiMi() {
+      if (document.querySelectorAll('.cw-cell.slot:not(.revealed)').length === 0) {
+        let cozulenler = JSON.parse(localStorage.getItem('wow_cozulen_bolumler') || '[]');
+        if (!cozulenler.includes(aktifWowBolum.id)) cozulenler.push(aktifWowBolum.id);
+        localStorage.setItem('wow_cozulen_bolumler', JSON.stringify(cozulenler));
+        odulVer(4);
         setTimeout(() => {
-          alert('🎉 Muhteşem! Çapraz bulmacayı çözdün ve +4 Yıldız kazandın! ⭐⭐⭐⭐');
-          wowSeviyeYukle(aktifWowIndex + 1);
+          alert('🎉 Harika! Bulmacayı çözdün ve +4 Yıldız kazandın! ⭐⭐⭐⭐');
+          wowRastgeleSeviyeSec();
         }, 350);
       }
     }
 
     /* =======================================================
-       2. HAFIZA OYUNU
+       2. YENİ OYUN: ÖRÜNTÜ USTASI (SONSUZ RASTGELE MANTIK)
        ======================================================= */
-    const emojiler = ['🐼', '🦁', '🐸', '🐨', '🦊', '🐰'];
-    let acikKartlar = [];
-    let eslesenSayisi = 0;
-    let kilit = false;
+    const oruntuHavuzu = ['🍎','🍌','🍇','🍓','⭐','🌙','☀️','🚗','🚀','🐼','🐸','🦋','🌸','🍄'];
+    let oruntuNo = 1;
+    let oruntuCevap = '';
 
-    function hafizaBaslat() {
-      const grid = document.getElementById('memory-grid');
-      grid.innerHTML = '';
-      eslesenSayisi = 0;
-      const deste = [...emojiler, ...emojiler].sort(() => Math.random() - 0.5);
+    function oruntuBaslat() {
+      oruntuNo = 1;
+      yeniOruntuSorusu();
+    }
 
-      deste.forEach(emo => {
-        const c = document.createElement('div');
-        c.className = 'memory-card';
-        c.dataset.icon = emo;
-        c.innerText = '❓';
-        c.onclick = () => {
-          if (kilit || c.classList.contains('flipped')) return;
-          c.classList.add('flipped');
-          c.innerText = c.dataset.icon;
-          acikKartlar.push(c);
+    function yeniOruntuSorusu() {
+      document.getElementById('oruntu-skor').innerText = `Soru ${oruntuNo} / 5`;
+      const karisik = [...oruntuHavuzu].sort(() => Math.random() - 0.5);
+      const A = karisik[0], B = karisik[1], C = karisik[2];
+      const tip = Math.floor(Math.random() * 3); // 0: ABAB, 1: AABB, 2: ABCABC
 
-          if (acikKartlar.length === 2) {
-            kilit = true;
-            if (acikKartlar[0].dataset.icon === acikKartlar[1].dataset.icon) {
-              eslesenSayisi++;
-              acikKartlar = [];
-              kilit = false;
-              if (eslesenSayisi === emojiler.length) {
-                yildizEkle(3);
-                setTimeout(() => alert('🎉 Süper Hafıza! +3 Yıldız kazandın! ⭐⭐⭐'), 300);
-              }
-            } else {
-              setTimeout(() => {
-                acikKartlar.forEach(item => {
-                  item.classList.remove('flipped');
-                  item.innerText = '❓';
-                });
-                acikKartlar = [];
-                kilit = false;
-              }, 700);
-            }
+      let dizi = [];
+      if (tip === 0) { dizi = [A, B, A, B, A]; oruntuCevap = B; }
+      else if (tip === 1) { dizi = [A, A, B, B, A]; oruntuCevap = A; }
+      else { dizi = [A, B, C, A, B]; oruntuCevap = C; }
+
+      const stage = document.getElementById('oruntu-stage');
+      stage.innerHTML = dizi.map(x => `<span>${x}</span>`).join('') + `<span style="background:#fef08a; padding:2px 12px; border-radius:12px; border:2px dashed #eab308;">❓</span>`;
+
+      const siklar = [A, B, C].sort(() => Math.random() - 0.5);
+      const opts = document.getElementById('oruntu-options');
+      opts.innerHTML = '';
+      siklar.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.style.background = '#f59e0b';
+        btn.style.boxShadow = '0 5px 0 #b45309';
+        btn.innerText = s;
+        btn.onclick = () => {
+          if (s === oruntuCevap) {
+            if (oruntuNo < 5) { oruntuNo++; yeniOruntuSorusu(); }
+            else { odulVer(3); alert('🧩 Süper Mantık! 5 örüntüyü de bildin ve +3 ⭐ kazandın!'); oruntuBaslat(); }
+          } else {
+            btn.style.background = '#ef4444';
+            setTimeout(() => btn.style.background = '#f59e0b', 400);
           }
         };
-        grid.appendChild(c);
+        opts.appendChild(btn);
       });
-      acikKartlar = [];
-      kilit = false;
     }
 
     /* =======================================================
-       3. SAYI TRENİ
+       3. YENİ OYUN: FARKLI OLANI BUL (SINIFLANDIRMA)
        ======================================================= */
-    const meyveler = ['🍎', '🍌', '🍓', '🍊', '🍉', '🍐'];
+    const kategoriler = [
+      ['🍎','🍌','🍓','🍉','🍊','🍐','🍒'], // Meyveler
+      ['🦁','🐼','🐘','🦒','🐸','🐶','🐱'], // Hayvanlar
+      ['🚗','🚕','🚌','🚂','✈️','🚀','🚢'], // Taşıtlar
+      ['☀️','🌙','⭐','☁️','🌈','⚡','❄️'], // Gökyüzü
+      ['🍕','🍔','🍟','🌭','🍩','🍪','🧁'], // Yiyecekler
+      ['⚽','🏀','🎾','🏐','🎱','🎳','🏓']  // Spor
+    ];
+    let farkliNo = 1;
+
+    function farkliBaslat() {
+      farkliNo = 1;
+      yeniFarkliSorusu();
+    }
+
+    function yeniFarkliSorusu() {
+      document.getElementById('farkli-skor').innerText = `Soru ${farkliNo} / 5`;
+      const idxler = [0,1,2,3,4,5].sort(() => Math.random() - 0.5);
+      const anaGrup = [...kategoriler[idxler[0]]].sort(() => Math.random() - 0.5).slice(0, 3);
+      const yabanci = kategoriler[idxler[1]][Math.floor(Math.random() * kategoriler[idxler[1]].length)];
+
+      const kartlar = [...anaGrup, yabanci].sort(() => Math.random() - 0.5);
+      const grid = document.getElementById('farkli-grid');
+      grid.innerHTML = '';
+      kartlar.forEach(emoji => {
+        const div = document.createElement('div');
+        div.className = 'odd-card';
+        div.innerText = emoji;
+        div.onclick = () => {
+          if (emoji === yabanci) {
+            if (farkliNo < 5) { farkliNo++; yeniFarkliSorusu(); }
+            else { odulVer(3); alert('🔎 Kartal Göz! Hepsini buldun ve +3 ⭐ kazandın!'); farkliBaslat(); }
+          } else {
+            div.style.background = '#fee2e2';
+            setTimeout(() => div.style.background = '#fffbeb', 400);
+          }
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    /* =======================================================
+       4. YENİ OYUN: HAFIZA MELODİSİ (SIMON SAYS + GERÇEK NOTA)
+       ======================================================= */
+    let simonDizi = [];
+    let simonOyuncuIndex = 0;
+    let simonKilit = true;
+    const notalar = [261.6, 329.6, 392.0, 523.2]; // Do, Mi, Sol, İnce Do
+
+    function notaCal(idx) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = notalar[idx];
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+        osc.stop(ctx.currentTime + 0.35);
+      } catch(e) {}
+    }
+
+    function simonPadYak(idx) {
+      const pad = document.getElementById('pad-' + idx);
+      pad.classList.add('lit');
+      notaCal(idx);
+      setTimeout(() => pad.classList.remove('lit'), 380);
+    }
+
+    function simonBaslat() {
+      simonDizi = [];
+      simonYeniTur();
+    }
+
+    function simonYeniTur() {
+      simonKilit = true;
+      simonOyuncuIndex = 0;
+      simonDizi.push(Math.floor(Math.random() * 4));
+      document.getElementById('simon-level').innerText = `Tur: ${simonDizi.length}`;
+      document.getElementById('simon-status').innerText = 'Dikkatle izle... 👀';
+
+      simonDizi.forEach((padIdx, i) => {
+        setTimeout(() => {
+          simonPadYak(padIdx);
+          if (i === simonDizi.length - 1) {
+            setTimeout(() => {
+              simonKilit = false;
+              document.getElementById('simon-status').innerText = 'Şimdi sıra sende! 👆';
+            }, 450);
+          }
+        }, (i + 1) * 650);
+      });
+    }
+
+    function simonTikla(idx) {
+      if (simonKilit) return;
+      simonPadYak(idx);
+      if (idx === simonDizi[simonOyuncuIndex]) {
+        simonOyuncuIndex++;
+        if (simonOyuncuIndex === simonDizi.length) {
+          simonKilit = true;
+          if (simonDizi.length === 5) {
+            odulVer(4);
+            document.getElementById('simon-status').innerText = '🎉 5 Turu da geçtin! +4 ⭐ Kazandın!';
+            setTimeout(() => alert('🎵 Süper Hafıza! +4 Yıldız kazandın!'), 300);
+          } else {
+            document.getElementById('simon-status').innerText = 'Harika! Sonraki tur geliyor... ✨';
+            setTimeout(simonYeniTur, 900);
+          }
+        }
+      } else {
+        simonKilit = true;
+        document.getElementById('simon-status').innerText = 'Oops! Tekrar denemek için Başlat\'a bas! 🔄';
+      }
+    }
+
+    /* =======================================================
+       5. ZEKA TRENİ (SAYMA + TOPLAMA KARIŞIK)
+       ======================================================= */
+    const meyveler = ['🍎','🍌','🍓','🍊','🍉','🍐','🍒'];
     let mathSoruNo = 1;
     let dogruCevap = 0;
 
@@ -886,15 +997,20 @@
 
     function yeniMatematikSorusu() {
       document.getElementById('math-score-pill').innerText = `Soru ${mathSoruNo} / 5`;
-      dogruCevap = Math.floor(Math.random() * 7) + 2;
+      const mod = Math.random() < 0.5 ? 'sayma' : 'toplama';
       const meyve = meyveler[Math.floor(Math.random() * meyveler.length)];
-
       const stage = document.getElementById('math-stage');
-      stage.innerHTML = '';
-      for (let i = 0; i < dogruCevap; i++) {
-        const s = document.createElement('span');
-        s.innerText = meyve;
-        stage.appendChild(s);
+
+      if (mod === 'sayma') {
+        document.getElementById('math-question-title').innerText = 'Kutuda kaç tane var? Say! 🚂';
+        dogruCevap = Math.floor(Math.random() * 7) + 2;
+        stage.innerHTML = Array(dogruCevap).fill(`<span>${meyve}</span>`).join('');
+      } else {
+        document.getElementById('math-question-title').innerText = 'Hepsi toplam kaç tane eder? ➕';
+        const a = Math.floor(Math.random() * 4) + 1;
+        const b = Math.floor(Math.random() * 4) + 1;
+        dogruCevap = a + b;
+        stage.innerHTML = `<span>${meyve.repeat(a)}</span> <span style="color:#7c3aed; font-weight:900;">+</span> <span>${meyve.repeat(b)}</span>`;
       }
 
       let siklar = [dogruCevap];
@@ -908,18 +1024,12 @@
       opts.innerHTML = '';
       siklar.forEach(s => {
         const btn = document.createElement('button');
-        btn.className = 'math-btn';
+        btn.className = 'choice-btn';
         btn.innerText = s;
         btn.onclick = () => {
           if (s === dogruCevap) {
-            if (mathSoruNo < 5) {
-              mathSoruNo++;
-              yeniMatematikSorusu();
-            } else {
-              yildizEkle(3);
-              alert('🚂 Tebrikler! 5 soruyu da bildin ve +3 Yıldız kazandın! ⭐⭐⭐');
-              matematikBaslat();
-            }
+            if (mathSoruNo < 5) { mathSoruNo++; yeniMatematikSorusu(); }
+            else { odulVer(3); alert('🚂 Harika Matematikçi! +3 ⭐ kazandın!'); matematikBaslat(); }
           } else {
             btn.style.background = '#ef4444';
             setTimeout(() => btn.style.background = '#8b5cf6', 400);
@@ -930,39 +1040,59 @@
     }
 
     /* =======================================================
-       4. SİHİRLİ GÖLGE BUL
+       6. TEMALI HAFIZA (HER OYUNDA FARKLI TEMA)
        ======================================================= */
-    const hayvanlar = ['🐼', '🦁', '🐘', '🦒', '🦘', '🦉', '🐢', '🐙'];
-    function golgeYeniSoru() {
-      const hedef = hayvanlar[Math.floor(Math.random() * hayvanlar.length)];
-      document.getElementById('golge-hedef').innerText = hedef;
+    const hafizaTemalari = [
+      { ad: '🐾 Hayvanlar', set: ['🐼','🦁','🐸','🐨','🦊','🐰'] },
+      { ad: '🚀 Uzay',      set: ['🚀','🛸','🪐','🌙','⭐','👽'] },
+      { ad: '🍓 Meyveler',  set: ['🍎','🍌','🍉','🍇','🍓','🍒'] },
+      { ad: '🚗 Taşıtlar',  set: ['🚗','🚂','✈️','🚢','🚒','🚁'] }
+    ];
+    let acikKartlar = [];
+    let eslesenSayisi = 0;
+    let kilit = false;
 
-      let siklar = [hedef];
-      while (siklar.length < 3) {
-        let r = hayvanlar[Math.floor(Math.random() * hayvanlar.length)];
-        if (!siklar.includes(r)) siklar.push(r);
-      }
-      siklar.sort(() => Math.random() - 0.5);
+    function hafizaBaslat() {
+      const tema = hafizaTemalari[Math.floor(Math.random() * hafizaTemalari.length)];
+      document.getElementById('memory-theme-badge').innerText = tema.ad;
+      const grid = document.getElementById('memory-grid');
+      grid.innerHTML = '';
+      eslesenSayisi = 0;
+      const deste = [...tema.set, ...tema.set].sort(() => Math.random() - 0.5);
 
-      const div = document.getElementById('golge-siklar');
-      div.innerHTML = '';
-      siklar.forEach(s => {
-        const btn = document.createElement('button');
-        btn.className = 'math-btn';
-        btn.style.background = '#10b981';
-        btn.style.boxShadow = '0 5px 0 #047857';
-        btn.innerText = s;
-        btn.onclick = () => {
-          if (s === hedef) {
-            yildizEkle(2);
-            alert('🎉 Doğru Gölge! +2 Yıldız kazandın! ⭐⭐');
-            golgeYeniSoru();
-          } else {
-            btn.style.background = '#ef4444';
+      deste.forEach(emo => {
+        const c = document.createElement('div');
+        c.className = 'memory-card';
+        c.dataset.icon = emo;
+        c.innerText = '❓';
+        c.onclick = () => {
+          if (kilit || c.classList.contains('flipped')) return;
+          c.classList.add('flipped');
+          c.innerText = c.dataset.icon;
+          acikKartlar.push(c);
+          if (acikKartlar.length === 2) {
+            kilit = true;
+            if (acikKartlar[0].dataset.icon === acikKartlar[1].dataset.icon) {
+              eslesenSayisi++;
+              acikKartlar = [];
+              kilit = false;
+              if (eslesenSayisi === tema.set.length) {
+                odulVer(3);
+                setTimeout(() => alert('🎉 Süper Hafıza! +3 Yıldız kazandın! ⭐⭐⭐'), 300);
+              }
+            } else {
+              setTimeout(() => {
+                acikKartlar.forEach(item => { item.classList.remove('flipped'); item.innerText = '❓'; });
+                acikKartlar = [];
+                kilit = false;
+              }, 700);
+            }
           }
         };
-        div.appendChild(btn);
+        grid.appendChild(c);
       });
+      acikKartlar = [];
+      kilit = false;
     }
   </script>
 </body>
